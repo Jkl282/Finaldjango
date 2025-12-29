@@ -1,0 +1,278 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>InsightVault Status</title>
+    <!-- Подключаем фавикон, если есть, или пропускаем -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="status-body">
+
+    <!-- HEADER: Теперь на всю ширину -->
+    <header class="status-header">
+        <div class="header-left">
+            <a href="{% url 'index' %}" class="status-logo">InsightVault</a>
+        </div>
+        <div class="header-right">
+            <button id="openSubscribeBtn" class="btn-subscribe">Subscribe to updates</button>
+        </div>
+    </header>
+
+    <div class="status-container">
+        
+        <!-- ALERT (Плашка инцидента) -->
+        <div class="status-alert">
+            <div class="alert-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D32F2F" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span style="margin-left: 8px;">We’re currently experiencing issues</span>
+            </div>
+            <p class="alert-desc">
+                Issues accessing InsightVault.com from some regions.
+                Please try updating your DNS resolvers.
+            </p>
+            <div class="alert-meta">Monitoring · Ongoing</div>
+        </div>
+
+        <!-- BARS (Полоски аптайма) -->
+        <div class="status-group">
+            <div class="group-header">
+                <span class="group-title">System status</span>
+                <div class="group-nav">
+                    <!-- JS может подставлять дату, пока статика -->
+                    <span>Dec 2025</span>
+                </div>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-head">
+                    <span>✅ Web Services</span>
+                    <span class="uptime-percent">99.78% uptime</span>
+                </div>
+                <div class="uptime-bars">
+                    {% for i in "x"|rjust:"45" %} <div class="bar"></div> {% endfor %}
+                    <div class="bar down" title="Minor Outage"></div>
+                    {% for i in "x"|rjust:"15" %} <div class="bar"></div> {% endfor %}
+                </div>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-head">
+                    <span>✅ Mobile Apps</span>
+                    <span class="uptime-percent">99.99% uptime</span>
+                </div>
+                <div class="uptime-bars">
+                    {% for i in "x"|rjust:"60" %} <div class="bar"></div> {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- CALENDAR (Календарь инцидентов) -->
+        <div class="calendar-section">
+            <div class="sys-head" style="margin-bottom:15px; font-weight:600; font-size:1.1rem;">Past Incidents</div>
+            <div class="cal-grid">
+                <div class="cal-head">M</div><div class="cal-head">T</div><div class="cal-head">W</div><div class="cal-head">T</div><div class="cal-head">F</div><div class="cal-head">S</div><div class="cal-head">S</div>
+                {% for day in days %}
+                <div class="cal-day">
+                    {{ day }}
+                    <!-- Tooltip -->
+                    <div class="status-tooltip">
+                        <strong>Dec {{ day }}</strong><br>No incidents reported.
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="status-footer">
+        <div class="footer-links">
+            <a href="{% url 'about' %}">About</a> · 
+            <a href="{% url 'membership' %}">Membership</a> ·
+            <a href="{% url 'help' %}">Help</a> · 
+            <a href="{% url 'blog' %}">Blog</a> ·
+            <a href="{% url 'privacy' %}">Privacy</a>
+        </div>
+        <div style="margin-top: 15px;">&copy; 2025 InsightVault Inc.</div>
+    </footer>
+
+    <!-- ================= MODAL WINDOW (SUBSCRIBE) ================= -->
+    <div class="modal-overlay" id="subModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span class="modal-title">Subscribe to updates</span>
+                <!-- Close Button -->
+                <svg class="modal-close" id="closeModalBtn" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="cursor:pointer;">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </div>
+
+            <div class="modal-tabs">
+                <div class="tab-btn active" data-tab="email">Email</div>
+                <div class="tab-btn" data-tab="rss">RSS</div>
+                <div class="tab-btn" data-tab="slack">Slack</div>
+            </div>
+
+            <!-- Content: EMAIL -->
+            <div class="modal-body tab-content active" id="tab-email">
+                <label class="modal-label">Enter your email address</label>
+                <div class="modal-input-wrapper">
+                    <input type="email" id="emailInput" class="modal-input" placeholder="e.g. hello@example.com">
+                </div>
+                <div id="emailError" class="error-msg">Please enter a valid email address.</div>
+                
+                <div class="info-box">
+                    <span style="font-size:1.2rem; margin-right:10px;">📢</span>
+                    <div>
+                        <strong>You'll receive emails for new incidents.</strong><br>
+                        <span style="font-size:0.85rem; color:#666;">By subscribing, you agree to our Terms of Service.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content: RSS -->
+            <div class="modal-body tab-content" id="tab-rss">
+                <label class="modal-label">Get the RSS feed</label>
+                <div class="modal-input-wrapper">
+                    <input type="text" class="modal-input" value="https://status.insightvault.com/feed.rss" readonly>
+                </div>
+                <p style="margin-top:10px; color:#666; font-size:0.9rem;">Add this URL to your favorite RSS reader.</p>
+            </div>
+
+            <!-- Content: SLACK -->
+            <div class="modal-body tab-content" id="tab-slack">
+                <label class="modal-label">Slack Integration</label>
+                <p style="font-size:0.9rem; color:#555; margin-bottom:15px;">Copy and paste the text below into any Slack channel.</p>
+                <div class="modal-input-wrapper">
+                    <input type="text" class="modal-input" value="/feed subscribe https://status.insightvault.com/slack.rss" readonly>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button id="submitSubscribe" class="btn-sub-action">Subscribe</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('subModal');
+            const openBtn = document.getElementById('openSubscribeBtn');
+            const closeBtn = document.getElementById('closeModalBtn');
+            const submitBtn = document.getElementById('submitSubscribe');
+            const emailInput = document.getElementById('emailInput');
+            const emailError = document.getElementById('emailError');
+
+            let currentTab = 'email'; 
+
+            // === Modal Open/Close Logic ===
+            openBtn.addEventListener('click', () => {
+                modal.classList.add('open');
+                if(currentTab === 'email') setTimeout(() => emailInput.focus(), 100);
+            });
+            
+            closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+            
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.remove('open');
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('open')) {
+                    modal.classList.remove('open');
+                }
+            });
+
+            // === Tabs Logic ===
+            const tabs = document.querySelectorAll('.tab-btn');
+            const contents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active classes
+                    tabs.forEach(t => t.classList.remove('active'));
+                    contents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class
+                    tab.classList.add('active');
+                    document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+                    
+                    currentTab = tab.dataset.tab;
+                    
+                    // Reset UI states
+                    emailInput.classList.remove('input-error');
+                    emailError.style.display = 'none';
+                    
+                    if(currentTab === 'email') {
+                        submitBtn.textContent = 'Subscribe';
+                        submitBtn.style.display = 'block';
+                    } else {
+                        submitBtn.textContent = 'Done';
+                        submitBtn.style.display = 'block'; // Or hide if no action needed
+                    }
+                });
+            });
+
+            // === Validation & Submit Logic ===
+            const handleSubscribe = () => {
+                if (currentTab === 'email') {
+                    const value = emailInput.value.trim();
+                    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
+
+                    if (!emailPattern.test(value)) {
+                        emailInput.classList.add('input-error');
+                        emailError.style.display = 'block';
+                        // Shake effect optional
+                        return; 
+                    } else {
+                        // Success simulation
+                        emailInput.classList.remove('input-error');
+                        emailError.style.display = 'none';
+                        
+                        submitBtn.textContent = 'Subscribed ✓';
+                        submitBtn.classList.add('btn-success');
+                        
+                        setTimeout(() => {
+                            modal.classList.remove('open');
+                            // Reset after close
+                            setTimeout(() => {
+                                submitBtn.textContent = 'Subscribe';
+                                submitBtn.classList.remove('btn-success');
+                                emailInput.value = ''; 
+                            }, 300);
+                        }, 1000);
+                    }
+                } else {
+                    // For RSS/Slack just close
+                    modal.classList.remove('open');
+                }
+            };
+
+            submitBtn.addEventListener('click', handleSubscribe);
+
+            // Allow "Enter" key to submit inside email input
+            emailInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    handleSubscribe();
+                }
+            });
+
+            // Remove error on typing
+            emailInput.addEventListener('input', () => {
+                if (emailInput.classList.contains('input-error')) {
+                    emailInput.classList.remove('input-error');
+                    emailError.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

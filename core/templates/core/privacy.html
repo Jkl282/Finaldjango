@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>InsightVault Privacy Policy</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="app-body">
+
+    <!-- HEADER -->
+    <header class="landing-header">
+        <div class="landing-container">
+            <a href="{% url 'index' %}" class="logo-landing">InsightVault</a>
+            
+            <nav class="landing-links">
+                <a href="{% url 'about' %}">Our story</a>
+                <a href="{% url 'membership' %}">Membership</a>
+                <a href="#">Write</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'profile' %}">Profile</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Sign in</a>
+                    <a href="{% url 'signup' %}" class="btn-black">Get started</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <div class="policy-container">
+        <div class="policy-grid">
+            
+            <!-- LEFT SIDEBAR: CONTENTS -->
+            <aside class="policy-sidebar">
+                <div class="policy-sidebar-title">Contents</div>
+                <!-- Ссылки-якоря по документу -->
+                <a href="#collect" class="policy-nav-link">Information We Collect</a>
+                <a href="#usage" class="policy-nav-link">How We Use Information</a>
+                <a href="#sharing" class="policy-nav-link">Sharing Of Information</a>
+                <a href="#retention" class="policy-nav-link">Data Retention</a>
+                <a href="#california" class="policy-nav-link">California Rights</a>
+                <a href="#contact" class="policy-nav-link">Contact Us</a>
+            </aside>
+
+            <!-- RIGHT CONTENT -->
+            <div class="policy-content">
+                <div class="policy-header">
+                    <h1>InsightVault Privacy Policy</h1>
+                    <div class="policy-meta">Effective date: March 24, 2025</div>
+                </div>
+
+                <div class="policy-body">
+                    <p>InsightVault is a home for human stories and ideas. Privacy is central to our mission. This Privacy Policy describes how InsightVault handles your personal information when you use our services.</p>
+
+                    <h2 id="collect">Information We Collect</h2>
+                    <p>We collect information directly from you, from third parties, and automatically through your use of our services.</p>
+
+                    <h3>ACCOUNT INFORMATION</h3>
+                    <p>When you create an account, we ask for your name and email address. You may also provide us with additional profile information, such as a photo, bio, or links to social media profiles.</p>
+
+                    <h3>CONTENT AND ACTIVITY</h3>
+                    <p>We collect the content you create on InsightVault, such as stories, comments, and clap data. We also collect information about how you interact with our services, such as:</p>
+                    <ul>
+                        <li>Stories you read or save.</li>
+                        <li>Topics and writers you follow.</li>
+                        <li>Transaction history if you are a paying member.</li>
+                    </ul>
+
+                    <h2 id="usage">How We Use Information</h2>
+                    <p>We use your information to provide, improve, and administer our services. This includes:</p>
+                    <ul>
+                        <li><strong>Service Delivery:</strong> To operate InsightVault, process payments, and provide support.</li>
+                        <li><strong>Personalization:</strong> To recommend stories and writers based on your reading history.</li>
+                        <li><strong>Communication:</strong> To send you newsletters, updates, and administrative emails.</li>
+                    </ul>
+
+                    <h2 id="sharing">Sharing Of Information</h2>
+                    <p>We do not sell your personal data to advertisers. We share your information only in limited circumstances:</p>
+                    <ul>
+                        <li><strong>With Your Consent:</strong> When you direct us to share it.</li>
+                        <li><strong>Service Providers:</strong> We use trusted third-party companies (e.g., Stripe for payments) to help us operate.</li>
+                        <li><strong>Legal Obligations:</strong> If required by law or to protect the rights of InsightVault and our users.</li>
+                    </ul>
+
+                    <h2 id="retention">Data Retention</h2>
+                    <p>We retain personal information for as long as your account is active or as necessary to provide you with services. You can request deletion of your account and data at any time through your settings.</p>
+
+                    <h2 id="california">California Privacy Rights</h2>
+                    <p>Under the CCPA, California residents have the right to request access to or deletion of their personal data. We extend these rights to all our users, regardless of location.</p>
+
+                    <h2 id="contact">Contact Us</h2>
+                    <p>If you have any questions about this Privacy Policy, please contact us at <a href="mailto:privacy@insightvault.com" style="text-decoration:underline;">privacy@insightvault.com</a>.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer-universal beige">
+    <a href="{% url 'about' %}">About</a>
+    <a href="{% url 'membership' %}">Membership</a>
+    <a href="{% url 'help' %}">Help</a>
+    <a href="{% url 'status' %}">Status</a>
+    <a href="{% url 'blog' %}">Blog</a>
+    <a href="mailto:press@insightvault.com">Press</a>
+    <span class="footer-copy">© 2025 InsightVault</span>
+</footer>
+
+</body>
+</html>

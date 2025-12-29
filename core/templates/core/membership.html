@@ -1,0 +1,187 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Membership - InsightVault</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="landing-body">
+
+    <header class="landing-header">
+        <!-- ИСПРАВЛЕНИЕ: max-width: 100% чтобы прижать логотип влево -->
+        <div class="landing-container" style="max-width: 100%; padding: 0 40px;">
+            <a href="{% url 'index' %}" class="logo-landing">InsightVault</a>
+            <nav class="landing-links">
+                <a href="{% url 'about' %}">Our story</a>
+                <a href="{% url 'signup' %}" class="btn-black">Get started</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="membership-hero" id="memHeroSection" style="background-color: #D6E6B8;">
+        
+        <div class="mem-hero-left">
+            <h1 class="mem-title">Support human stories</h1>
+            <p class="mem-desc">Become a member to read without limits or ads, fund great writers, and join a global community of people who care about high-quality storytelling.</p>
+            <div class="mem-buttons">
+                <a href="#benefits" class="btn-black">View benefits</a>
+                <a href="#benefits" class="btn-outline">Learn more</a>
+            </div>
+        </div>
+
+        <!-- RIGHT SLIDER -->
+        <div class="mem-hero-right">
+            
+            <!-- SLIDE 1 -->
+            <div class="mem-slide active" data-color="#D6E6B8">
+                <div class="mem-slide-img-box">
+                    <img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?q=80&w=1600&auto=format&fit=crop" class="mem-slide-img" alt="Forest">
+                </div>
+                <div class="mem-story-info">
+                    <span class="mem-tag">Member-only story</span>
+                    <h2 style="font-family:var(--font-serif); font-size:2rem; margin:10px 0; line-height:1.1;">The Case For Reforesting Our Cities</h2>
+                    <div style="font-size:0.8rem; margin-top:10px; display:flex; align-items:center; gap:10px;">
+                        <img src="https://ui-avatars.com/api/?name=Clive" style="width:30px; height:30px; border-radius:50%;">
+                        <span>Clive Thompson</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2 -->
+            <div class="mem-slide" data-color="#FAD499">
+                <div class="mem-slide-img-box">
+                    <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=1600&auto=format&fit=crop" class="mem-slide-img" alt="Desert">
+                </div>
+                <div class="mem-story-info">
+                    <span class="mem-tag">Member-only story</span>
+                    <h2 style="font-family:var(--font-serif); font-size:2rem; margin:10px 0; line-height:1.1;">The Lost Art of Solitude</h2>
+                    <div style="font-size:0.8rem; margin-top:10px; display:flex; align-items:center; gap:10px;">
+                        <img src="https://ui-avatars.com/api/?name=Sarah" style="width:30px; height:30px; border-radius:50%;">
+                        <span>Sarah J. Maas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3 -->
+            <div class="mem-slide" data-color="#B8D9E9">
+                <div class="mem-slide-img-box">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1600&auto=format&fit=crop" class="mem-slide-img" alt="Space">
+                </div>
+                <div class="mem-story-info">
+                    <span class="mem-tag">Member-only story</span>
+                    <h2 style="font-family:var(--font-serif); font-size:2rem; margin:10px 0; line-height:1.1;">Living in the Future</h2>
+                    <div style="font-size:0.8rem; margin-top:10px; display:flex; align-items:center; gap:10px;">
+                        <img src="https://ui-avatars.com/api/?name=Arch" style="width:30px; height:30px; border-radius:50%;">
+                        <span>Tech Digest</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WHY SECTION -->
+    <section class="why-section">
+        <div class="big-why-text">Why</div>
+        <div style="padding-top:20px;">
+            <div class="why-item">
+                <h3>Reward writers</h3>
+                <p>Your membership directly supports the writers who make InsightVault a vibrant home for fresh perspectives.</p>
+            </div>
+            <div class="why-item">
+                <h3>Unlock every story</h3>
+                <p>Get access to millions of original stories that spark bright ideas and answer big questions.</p>
+            </div>
+            <div class="why-item">
+                <h3>Enhance your reading</h3>
+                <p>Immerse yourself in audio stories, read offline wherever you go, and connect with the community.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="benefits-section" id="benefits">
+        <h2 style="font-family:var(--font-serif); font-size:3rem; margin-bottom:40px;">Membership Benefits</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <h3>For Readers</h3>
+                <ul class="feature-list">
+                    <li>Unlimited access to every story</li>
+                    <li>Offline reading on the app</li>
+                    <li>Audio narrations</li>
+                    <li>Ad-free reading</li>
+                </ul>
+            </div>
+            <div class="benefit-card">
+                <h3>For Writers</h3>
+                <ul class="feature-list">
+                    <li>Support the writers you read</li>
+                    <li>Custom domain for profile</li>
+                    <li>Create publications</li>
+                    <li>Advanced stats</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mem-faq-section">
+        <h2 style="font-family:var(--font-serif); font-size:2.5rem; margin-bottom:50px;">Frequently Asked Questions</h2>
+        <div class="mem-faq-item">
+            <div class="mem-faq-q">What is InsightVault Membership?</div>
+            <p>It's a subscription that gives you unlimited access to all stories.</p>
+        </div>
+        <div class="mem-faq-item">
+            <div class="mem-faq-q">Can I cancel anytime?</div>
+            <p>Yes, you can cancel your membership at any time from settings.</p>
+        </div>
+    </section>
+
+    <section class="bottom-cta">
+        <h2>Unlock a world of wisdom</h2>
+        <a href="{% url 'signup' %}" class="btn-black" style="padding:15px 40px; font-size:1.1rem; margin-top:20px; display:inline-block;">Join today</a>
+    </section>
+
+    <!-- FOOTER (ЧИСТЫЙ, БЕЖЕВЫЙ) -->
+    <footer class="landing-footer" style="border-top:1px solid #000;">
+        <div class="landing-container" style="display:block;">
+            <div class="footer-list">
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'help' %}">Help</a>
+                <a href="{% url 'status' %}">Status</a>
+                <a href="{% url 'blog' %}">Blog</a>
+                <a href="#">Privacy</a>
+                <span>© 2025 InsightVault</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS СЛАЙДЕРА -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const heroSection = document.getElementById('memHeroSection');
+            const slides = document.querySelectorAll('.mem-slide');
+            let index = 0;
+
+            if(slides.length > 0) {
+                heroSection.style.backgroundColor = slides[0].getAttribute('data-color');
+            }
+
+            function nextSlide() {
+                if(slides.length === 0) return;
+                
+                slides[index].classList.remove('active');
+                index = (index + 1) % slides.length;
+                slides[index].classList.add('active');
+                
+                heroSection.style.backgroundColor = slides[index].getAttribute('data-color');
+            }
+
+            setInterval(nextSlide, 4000); 
+        });
+    </script>
+
+</body>
+</html>

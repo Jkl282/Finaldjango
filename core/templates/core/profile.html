@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ user.username }} - InsightVault</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="app-body">
+
+    <header class="app-header">
+        <div style="display:flex; align-items:center; gap:15px;">
+            <a href="{% url 'index' %}" class="logo-app">InsightVault</a>
+        </div>
+        <div class="nav-right" style="display:flex; align-items:center; gap:20px;">
+            <a href="{% url 'feed' %}" style="text-decoration:none; color:#666; font-size:0.9rem;">Feed</a>
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                 {% csrf_token %}
+                 <button style="background:none; border:none; color:#666; cursor:pointer; font-size:0.9rem;">Sign out</button>
+            </form>
+            <img src="https://ui-avatars.com/api/?name={{ user.username }}" style="width:32px; height:32px; border-radius:50%;">
+        </div>
+    </header>
+
+    <div class="profile-container">
+        
+        <div class="profile-header">
+            <div>
+                <h1 class="profile-name">{{ user.username }}</h1>
+                <p style="color:#666; font-family:var(--font-sans); margin-top:10px;">
+                    Member since {{ user.date_joined|date:"M Y" }}
+                </p>
+                <p style="color:#1A8917; margin-top:5px; font-weight:500;">
+                    {{ user.points }} points available
+                </p>
+            </div>
+            
+            <div>
+                <img src="https://ui-avatars.com/api/?name={{ user.username }}&size=128&background=random" class="profile-avatar-lg">
+            </div>
+        </div>
+
+        <div style="border-bottom:1px solid #eee; margin-bottom:30px; display:flex; gap:30px;">
+            <span style="border-bottom:1px solid #000; padding-bottom:10px; font-weight:500; cursor:pointer;">Library</span>
+            <span style="color:#666; cursor:pointer;">About</span>
+        </div>
+
+        <div class="library-list">
+            {% if purchases %}
+                {% for p in purchases %}
+                <div class="article-card" style="align-items: center; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #f2f2f2;">
+                    <div class="article-content">
+                        <a href="{% url 'article_detail' p.article.pk %}" style="text-decoration:none;">
+                            <h2 style="font-family:var(--font-serif); font-size:1.4rem; font-weight:700; margin-bottom:5px; color:#000;">{{ p.article.title }}</h2>
+                            <p style="color:#666; font-family:var(--font-serif); font-size:1rem; margin-bottom:8px; line-height:1.4;">{{ p.article.subtitle|default:"No description" }}</p>
+                        </a>
+                        <div style="font-size:0.75rem; color:#666; text-transform:uppercase;">
+                            Unlocked on {{ p.purchased_at|date:"M d, Y" }}
+                        </div>
+                    </div>
+                    {% if p.article.cover_image %}
+                        <img src="{{ p.article.cover_image.url }}" style="width:100px; height:100px; object-fit:cover; border-radius:2px;">
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% else %}
+                <div style="background:#F9F9F9; padding:40px; text-align:center; border-radius:4px; margin-top:20px;">
+                    <h3 style="font-family:var(--font-serif); margin-bottom:10px;">Your library is empty</h3>
+                    <p style="color:#666; margin-bottom:20px;">Stories you unlock will appear here.</p>
+                    <a href="{% url 'feed' %}" style="background:#1A8917; color:#fff; padding:10px 20px; border-radius:20px; text-decoration:none; font-size:0.9rem;">Explore feed</a>
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <!-- Футер (Белый) -->
+    <footer class="footer-universal white">
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'membership' %}">Membership</a>
+        <a href="{% url 'status' %}">Status</a>
+        <a href="{% url 'blog' %}">Blog</a>
+        <a href="{% url 'privacy' %}">Privacy</a>
+        <a href="mailto:press@insightvault.com">Press</a>
+        <span class="footer-copy">© 2025 InsightVault</span>
+    </footer>
+
+</body>
+</html>

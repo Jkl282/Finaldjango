@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div style="margin:40px 0;">
+    <h2>Results for "{{ query }}"</h2>
+    <div class="grid" style="margin-top:30px;">
+        {% for article in articles %}
+            <!-- Копируем карточку из index.html -->
+            <a href="{% url 'article_detail' article.pk %}" class="card">
+                <div class="card-img-wrap">
+                    {% if article.cover_image %}<img src="{{ article.cover_image.url }}">{% else %}<div style="background:#eee; height:100%"></div>{% endif %}
+                </div>
+                <h3>{{ article.title }}</h3>
+            </a>
+        {% empty %}
+            <p>No recipes found.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

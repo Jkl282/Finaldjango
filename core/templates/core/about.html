@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>About - InsightVault</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="about-body">
+
+    <!-- HEADER (Растянут на всю ширину для выравнивания слева) -->
+    <header class="about-header">
+        <div class="landing-container" style="max-width: 100%; padding: 0 40px;">
+            <a href="{% url 'index' %}" class="logo-landing">InsightVault</a>
+
+            <nav class="landing-links">
+                <a href="{% url 'membership' %}">Membership</a>
+                <a href="{% url 'signup' %}" class="btn-black">Get started</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENT (Уже прижат влево в CSS) -->
+    <div class="about-content">
+        <h1 class="about-title">Everyone has a story to tell</h1>
+        <div class="about-text">
+            <p>InsightVault is a home for human stories and ideas. Here, anyone can share knowledge and wisdom with the
+                world.</p>
+            <p><span class="highlight-text">Ultimately, our goal is to deepen our collective understanding of the
+                    world.</span></p>
+            <p>Over 100 million people connect and share their wisdom on InsightVault every month.</p>
+        </div>
+    </div>
+
+    <!-- LINKS -->
+    <div class="big-action-links">
+        <a href="{% url 'login' %}" class="action-row">
+            <span class="action-text">Start reading</span>
+            <span class="action-arrow">→</span>
+        </a>
+        <a href="{% url 'login' %}" class="action-row">
+            <span class="action-text">Start writing</span>
+            <span class="action-arrow">→</span>
+        </a>
+        <a href="{% url 'membership' %}" class="action-row">
+            <span class="action-text">Become a member</span>
+            <span class="action-arrow">→</span>
+        </a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="landing-footer" style="background:#fff; border-top:none;">
+        <div class="landing-container" style="display:block;">
+            <div class="footer-list">
+                <a href="{% url 'membership' %}">Membership</a>
+                <a href="{% url 'help' %}">Help</a>
+                <a href="{% url 'status' %}">Status</a>
+                <a href="{% url 'blog' %}">Blog</a>
+                <a href="{% url 'privacy' %}">Privacy</a>
+                <a href="mailto:press@insightvault.com">Press</a>
+                <span class="footer-copy">© 2025 InsightVault</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

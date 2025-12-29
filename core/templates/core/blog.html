@@ -1,0 +1,175 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The InsightVault Blog</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body style="background:#fff;">
+
+    <!-- HEADER (Общий для приложения) -->
+    <header class="app-header">
+        <a href="{% url 'index' %}" class="logo-app">InsightVault</a>
+        <div style="font-size:0.9rem;">
+            {% if not user.is_authenticated %}
+                <a href="{% url 'login' %}">Sign in</a>
+            {% else %}
+                <a href="{% url 'profile' %}">Profile</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="blog-container">
+        
+        <!-- NEW BRAND HEADER (Точно как на скрине) -->
+        <div class="blog-header-section">
+            <div class="blog-profile-row">
+                <!-- Левая часть: Лого + Текст -->
+                <div class="blog-info-left">
+                    <div class="blog-avatar-sq">I</div> <!-- Лого блога -->
+                    
+                    <div class="blog-title-box">
+                        <h1>The InsightVault Blog</h1>
+                        <div class="blog-followers">
+                            <span>2.4M followers</span>
+                            <span>·</span>
+                            <!-- Фейковые аватарки редакторов -->
+                            <div class="editor-stack">
+                                <img src="https://ui-avatars.com/api/?name=J&background=ccc" class="editor-face">
+                                <img src="https://ui-avatars.com/api/?name=M&background=999" class="editor-face">
+                            </div>
+                            <span>5+ editors</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Кнопка Follow (функционально - подписка/статус) -->
+                <a href="{% url 'status' %}" class="btn-black" style="padding: 8px 16px; border-radius: 20px; font-size: 0.9rem;">Follow</a>
+            </div>
+
+            <!-- Полоска меню (Визуальная, без ссылок) -->
+            <div class="blog-nav-bar">
+                <span class="blog-nav-link active">Latest</span>
+                
+            </div>
+        </div>
+
+        <!-- HERO POST -->
+        <div class="blog-sec-title">Editor's picks</div>
+        
+        <a href="{% url 'feed' %}" class="blog-hero">
+            <div class="blog-hero-img">
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80">
+            </div>
+            <div class="blog-hero-content">
+                <h2 class="blog-hero-title">Partner Program update: On December 1, we're rewarding email notifications</h2>
+                <p class="blog-hero-desc">Incentivizing writers to send their stories through email notifications to subscribers.</p>
+                <div class="blog-list-meta" style="margin-top:15px;">
+                    <img src="https://ui-avatars.com/api/?name=M" style="width:20px; border-radius:50%;">
+                    Insight Staff · Dec 2 · 4 min read
+                </div>
+            </div>
+        </a>
+
+        <!-- GRID 3 -->
+        <div class="blog-grid-3">
+            <a href="{% url 'feed' %}" class="blog-card">
+                <div class="blog-card-img"><img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=600&auto=format&fit=crop"></div>
+                <div class="blog-card-title">It happened on InsightVault: October 2025 roundup</div>
+                <div class="blog-card-meta">SEO stats, spooky reads, and editors.</div>
+                <div class="blog-card-meta" style="margin-top:10px;">Insight Staff · Oct 24</div>
+            </a>
+
+            <a href="{% url 'feed' %}" class="blog-card">
+                <div class="blog-card-img"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=600&auto=format&fit=crop"></div>
+                <div class="blog-card-title">Partner Program update: Starting November 1</div>
+                <div class="blog-card-meta">Better fit for more writers.</div>
+                <div class="blog-card-meta" style="margin-top:10px;">Insight Staff · Nov 3</div>
+            </a>
+
+            <a href="{% url 'feed' %}" class="blog-card">
+                <div class="blog-card-img"><img src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?q=80&w=600&auto=format&fit=crop"></div>
+                <div class="blog-card-title">Regarding issues connecting to InsightVault</div>
+                <div class="blog-card-meta">What we know and what you can do.</div>
+                <div class="blog-card-meta" style="margin-top:10px;">Insight Staff · Oct 29</div>
+            </a>
+        </div>
+
+        <!-- BLACK NEWSLETTER BANNER -->
+        <div class="blog-banner">
+            <div class="icon-mail">✉</div>
+            <h2>Get the best of InsightVault delivered to you daily.</h2>
+            <a href="{% url 'status' %}" class="btn-white-outline">Subscribe</a>
+        </div>
+
+        <!-- FOR WRITERS -->
+        <div class="blog-sec-title">For Writers</div>
+        <div class="blog-grid-3">
+            <a href="{% url 'feed' %}" class="blog-card">
+                <div class="blog-card-img"><img src="https://images.unsplash.com/photo-1542435503-956c469947f6?q=80&w=600&auto=format&fit=crop"></div>
+                <div class="blog-card-title">How to publish your design ideas on InsightVault</div>
+                <div class="blog-card-meta">Fabricio · May 19</div>
+            </a>
+            <a href="{% url 'feed' %}" class="blog-card">
+                <div class="blog-card-img"><img src="https://images.unsplash.com/photo-1515378960530-7c0da6231fb1?q=80&w=600&auto=format&fit=crop"></div>
+                <div class="blog-card-title">How to turn Threads into a Story</div>
+                <div class="blog-card-meta">Zulie · Jan 28</div>
+            </a>
+            <a href="{% url 'feed' %}" class="blog-card">
+                <div class="blog-card-img"><img src="https://images.unsplash.com/photo-1432821596592-e2c18b78144f?q=80&w=600&auto=format&fit=crop"></div>
+                <div class="blog-card-title">Publishing academic writing</div>
+                <div class="blog-card-meta">Zulie · Dec 17</div>
+            </a>
+        </div>
+
+        <!-- LATEST (LIST) -->
+        <div class="blog-sec-title">Latest</div>
+
+        <a href="{% url 'feed' %}" class="blog-list-item">
+            <div class="blog-list-content">
+                <h3 class="blog-list-title">It happened on InsightVault: September 2025 roundup</h3>
+                <p class="blog-list-desc">The best reads this month our readers loved that you might have missed.</p>
+                <div class="blog-list-meta">
+                    <img src="https://ui-avatars.com/api/?name=M&background=000&color=fff" style="width:20px; border-radius:50%;">
+                    Insight Staff · Oct 24 · 6 min read
+                </div>
+            </div>
+            <div class="blog-list-img">
+                <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?q=80&w=600&auto=format&fit=crop">
+            </div>
+        </a>
+
+        <a href="{% url 'feed' %}" class="blog-list-item">
+            <div class="blog-list-content">
+                <h3 class="blog-list-title">Partner Program update: Starting October 1</h3>
+                <p class="blog-list-desc">The start of a series of small-scale changes to make the Partner Program better for more writers.</p>
+                <div class="blog-list-meta">
+                    <img src="https://ui-avatars.com/api/?name=M&background=000&color=fff" style="width:20px; border-radius:50%;">
+                    Insight Staff · Oct 1 · 3 min read
+                </div>
+            </div>
+            <div class="blog-list-img">
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=600&auto=format&fit=crop">
+            </div>
+        </a>
+
+    </div>
+
+    <!-- BLACK FOOTER -->
+   <footer class="landing-footer" style="background:#fff; border-top:none;">
+        <div class="landing-container" style="display:block;">
+            <div class="footer-list">
+                <a href="{% url 'membership' %}">Membership</a>
+                <a href="{% url 'help' %}">Help</a>
+                <a href="{% url 'status' %}">Status</a>
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'privacy' %}">Privacy</a>
+                <a href="mailto:press@insightvault.com">Press</a>
+                <span class="footer-copy">© 2025 InsightVault</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

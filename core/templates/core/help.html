@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Help Center – InsightVault</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="help-body">
+
+    <header class="help-header">
+        <a href="{% url 'index' %}" class="help-logo">InsightVault</a>
+        <nav class="help-nav-right">
+            <a href="{% url 'index' %}">Back to InsightVault</a>
+            {% if not user.is_authenticated %}
+                <a href="{% url 'login' %}">Sign in</a>
+            {% else %}
+                <a href="{% url 'profile' %}">Profile</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <section class="help-hero">
+        <h1 class="help-title">How can we help?</h1>
+        <input type="text" class="help-search" placeholder="Search help articles...">
+        
+        <div style="margin-top:20px; font-size:0.9rem; color:#444;">
+            Popular: 
+            <a href="{% url 'membership' %}" style="text-decoration:underline;">Membership</a> 
+            <a href="{% url 'status' %}" style="text-decoration:underline; margin-left:10px;">System Status</a>
+        </div>
+    </section>
+
+    <!-- CONTENT -->
+    <main class="help-container">
+        <div class="help-grid">
+            <div class="help-card">
+                <h3>Getting started</h3>
+                <p>New to InsightVault? Start here.</p>
+                <ul class="help-list">
+                    <li>Creating an account</li>
+                    <li>Setting up your profile</li>
+                    <li>Following writers and topics</li>
+                </ul>
+            </div>
+
+            <div class="help-card">
+                <h3>Membership</h3>
+                <p>Pricing, billing, and features.</p>
+                <ul class="help-list">
+                    <li>Updating payment information</li>
+                    <li>Membership benefits</li>
+                    <li>Canceling subscription</li>
+                </ul>
+            </div>
+
+            <div class="help-card">
+                <h3>Reading</h3>
+                <p>Bookmarks, history, and lists.</p>
+                <ul class="help-list">
+                    <li>Managing your library</li>
+                    <li>Reading offline</li>
+                    <li>Audio stories</li>
+                </ul>
+            </div>
+
+            <div class="help-card">
+                <h3>Writing</h3>
+                <p>Editor tools and stats.</p>
+                <ul class="help-list">
+                    <li>Writing your first story</li>
+                    <li>Using the editor</li>
+                    <li>Understanding stats</li>
+                </ul>
+            </div>
+
+            <div class="help-card">
+                <h3>Safety & Rules</h3>
+                <p>Community guidelines.</p>
+                <ul class="help-list">
+                    <li>InsightVault Rules</li>
+                    <li>Reporting content</li>
+                    <li>Blocking users</li>
+                </ul>
+            </div>
+
+            <div class="help-card">
+                <h3>Partner Program</h3>
+                <p>Earning money.</p>
+                <ul class="help-list">
+                    <li>Eligibility criteria</li>
+                    <li>Payment details</li>
+                    <li>Tax information</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="faq-section">
+            <h2 style="font-family: var(--font-serif); margin-bottom:30px;">Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <div class="faq-q">How do I reset my password?</div>
+                <div style="color:#666;">Go to the sign-in page and click "Forgot password".</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Can I write under a pseudonym?</div>
+                <div style="color:#666;">Yes, you can choose any display name and username.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Is membership refundable?</div>
+                <div style="color:#666;">We do not offer refunds for partial months.</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer-universal dark">
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'membership' %}">Membership</a>
+        <a href="{% url 'status' %}">Status</a>
+        <a href="{% url 'blog' %}">Blog</a>
+        <a href="{% url 'privacy' %}">Privacy</a>
+        <a href="mailto:press@insightvault.com">Press</a>
+        <span class="footer-copy">© 2025 InsightVault</span>
+    </footer>
+
+</body>
+</html>
